@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- Added a notice to the VEUR token page about the discontinuation of exchange services on 22 May 2026.
+
 ## [1.7.33] - 2026-05-05
 
 ### Added
