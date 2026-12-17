@@ -1,6 +1,7 @@
 <template>
 	<div>
 		<Title>CCDScan | Stable Coin</Title>
+		<VeurNotice />
 		<FtbCarousel non-carousel-classes="grid-cols-3">
 			<CarouselSlide class="w-full lg:h-full">
 				<div
@@ -275,10 +276,11 @@
 	</div>
 </template>
 <script lang="ts" setup>
-import { computed, ref, watch } from 'vue'
+import { computed, h, ref, watch } from 'vue'
 import TabBar from '~/components/atoms/TabBar.vue'
 import TabBarItem from '~/components/atoms/TabBarItem.vue'
 import Tooltip from '~/components/atoms/Tooltip.vue'
+import Alert from '~/components/molecules/Alert.vue'
 import FtbCarousel from '~/components/molecules/FtbCarousel.vue'
 import CarouselSlide from '~/components/molecules/CarouselSlide.vue'
 import Holders from '~/components/StableCoin/Holders.vue'
@@ -298,6 +300,37 @@ const coinId = computed(() => {
 	const id = route.params.stablecoin
 	return Array.isArray(id) ? id[0] : id || ''
 })
+
+function VeurNotice() {
+	if (coinId.value !== 'VEUR') return null
+
+	return h(Alert, null, {
+		default: () => [
+			'Discontinued',
+			h('span', { class: 'font-normal' }, [
+				' - ',
+				h('time', { datetime: '2026-05-22' }, '2026-05-22'),
+			]),
+		],
+		secondary: () => [
+			'Exchange services for VEUR provided by VNX Commodities AG were fully discontinued on 22 May 2026.',
+			h('br'),
+			'Existing holders were advised to address any arrangements relating to their holdings by that date.',
+			h('span', { class: 'block mt-2' }, [
+				'Notice from the issuer, VNX Commodities AG: ',
+				h(
+					'a',
+					{
+						class: 'text-theme-interactive underline',
+						href: 'https://vnx.li/news/changes-in-exchange-activities.html',
+					},
+					'announcement'
+				),
+				'.',
+			]),
+		],
+	})
+}
 
 const { data: pltTokenData } = usePltTokenQueryById(coinId.value)
 const pltTokenDataRef = ref(pltTokenData)
